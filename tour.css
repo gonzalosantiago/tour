@@ -14,7 +14,8 @@ html,body{margin:0;height:100%;background:#111;font-family:system-ui,-apple-syst
 #mapa-min{position:absolute;top:4px;right:4px;width:22px;height:22px;border:0;border-radius:50%;background:rgba(255,255,255,.15);color:#fff;cursor:pointer;z-index:2;line-height:1}
 #mapa-cuerpo{position:relative}
 #mapa.plegado #mapa-cuerpo{display:none}
-#mapa.plegado{width:auto;padding:30px 8px 0 8px}
+#mapa.plegado{width:44px;height:44px;padding:0}
+#mapa.plegado #mapa-min{top:4px;right:4px;width:36px;height:36px;font-size:20px}
 #svg{display:block;width:100%;height:auto;max-height:50vh}
 #norte{position:absolute;right:0;bottom:0;width:26px;height:26px;opacity:.9}
 #svg .estancia{fill:rgba(255,255,255,.14);stroke:rgba(255,255,255,.55);stroke-width:.05}
@@ -38,7 +39,10 @@ html,body{margin:0;height:100%;background:#111;font-family:system-ui,-apple-syst
 .hs:hover .anillo{transform:scaleY(.6) scale(1.15)}
 .hs .tip{position:absolute;left:50%;bottom:100%;transform:translateX(-50%);white-space:nowrap;background:rgba(38,39,46,.92);padding:4px 10px;border-radius:6px;font-size:13px;opacity:0;pointer-events:none;transition:opacity .15s}
 .hs:hover .tip{opacity:1}
-@media (max-width:600px){#titulo b{font-size:14px}#version{top:70px}}
+@media (max-width:600px){#titulo b{font-size:14px}#version{top:70px}#mapa{max-width:60vw}}
+@media (pointer:coarse){#mapa-min{width:36px;height:36px;font-size:20px}#version button{padding:10px 16px}.hs .tip{opacity:1}}
+#pano{touch-action:none}
+html,body{overscroll-behavior:none;-webkit-text-size-adjust:100%}
 #login{position:fixed;inset:0;z-index:90;background:#26272e;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;font-size:1.1rem}
 #login[hidden]{display:none}
 #login input,#login button{font:inherit;padding:10px 14px;border-radius:8px;border:1px solid #666;background:#1b1c21;color:#fff;min-width:260px}

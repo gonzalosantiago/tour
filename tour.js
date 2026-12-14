@@ -9,6 +9,7 @@
 
   // Copia publicada (publicar.py): tour.bin y las panorámicas van cifrados con AES-GCM y se descifran aquí con la contraseña.
   // Cada fichero es iv (12 bytes) + cifrado; la clave sale de la contraseña con PBKDF2-SHA256 y la sal de <body data-sal>.
+  var HFOV = innerWidth < innerHeight ? 65 : 95;   // móvil en vertical: con 95º de campo horizontal la imagen se deforma mucho
   var CLAVE = null;
   function descifrar(buf) { return crypto.subtle.decrypt({ name: 'AES-GCM', iv: buf.slice(0, 12) }, CLAVE, buf.slice(12)); }
   function recurso(url) {   // URL que puede abrir el visor: la misma en local, un blob descifrado en la copia publicada
@@ -68,7 +69,7 @@
         scenes[scene(v, p.id)] = {
           type: 'equirectangular',
           panorama: 'panos/' + v + '/' + p.id + '.jpg?t=' + Date.now(),   // sin esto el navegador enseña panorámicas viejas tras un render
-          hfov: 95, minHfov: 40, maxHfov: 110,
+          hfov: HFOV, minHfov: 40, maxHfov: 110,
           hotSpots: (p.enlaces || []).filter(function (e) { return pts[e.a]; }).map(function (e) {
             return {
               yaw: e.yaw, pitch: e.pitch, type: 'custom', cssClass: 'hs',
@@ -89,7 +90,7 @@
     listas[k0] = true;
 
     viewer = pannellum.viewer('pano', {
-      default: { firstScene: k0, sceneFadeDuration: 600, autoLoad: true, showControls: false, hfov: 95, minHfov: 40, maxHfov: 110 },
+      default: { firstScene: k0, sceneFadeDuration: 600, autoLoad: true, showControls: false, hfov: HFOV, minHfov: 40, maxHfov: 110 },
       scenes: primera
     });
     function mostrar(k, pitch, yaw, hfov) {   // las demás escenas se añaden al visitarlas (en la copia publicada hay que descifrarlas antes)
@@ -152,6 +153,7 @@
     }
     if ($('norte-g')) $('norte-g').setAttribute('transform', 'rotate(' + (T.norte_deg || 0) + ')');
     $('mapa').hidden = false;
+    if (innerWidth < 600) { $('mapa').classList.add('plegado'); $('mapa-min').textContent = '+'; }   // en el móvil el plano empieza plegado para dejar ver la estancia
     $('mapa-min').onclick = function () {
       var m = $('mapa'); m.classList.toggle('plegado');
       $('mapa-min').textContent = m.classList.contains('plegado') ? '+' : '–';
@@ -176,9 +178,11 @@
       modal.onclick = function (e) { if (e.target === modal) modal.hidden = true; };
       document.addEventListener('keydown', function (e) { if (e.key === 'Escape') modal.hidden = true; });
     }
-    $('btn-pantalla').onclick = function () {
-      if (document.fullscreenElement) document.exitFullscreen();
-      else if (document.documentElement.requestFullscreen) document.documentElement.requestFullscreen();
+    var raiz = document.documentElement, entrar = raiz.requestFullscreen || raiz.webkitRequestFullscreen;
+    if (!entrar) $('btn-pantalla').hidden = true;   // iPhone: Safari no deja poner una página a pantalla completa (sí al abrirla desde la pantalla de inicio)
+    else $('btn-pantalla').onclick = function () {
+      if (document.fullscreenElement || document.webkitFullscreenElement) (document.exitFullscreen || document.webkitExitFullscreen).call(document);
+      else entrar.call(raiz);
     };
     pintar();
   }
