@@ -1,0 +1,46 @@
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:#111;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:#fff;overflow:hidden}
+#pano{position:fixed;inset:0}
+[hidden]{display:none!important}
+.chrome{background:rgba(38,39,46,.82);border-radius:10px;backdrop-filter:blur(4px)}
+#aviso{position:fixed;inset:0;z-index:100;background:#26272e;display:flex;align-items:center;justify-content:center;text-align:center;padding:24px;font-size:1.4rem}
+#titulo{position:absolute;top:14px;left:14px;padding:8px 14px;display:flex;flex-direction:column;gap:2px;z-index:5}
+#titulo small{color:#f08a00;font-size:11px;letter-spacing:.12em;font-weight:600}
+#titulo b{font-size:16px}
+#version{position:absolute;top:14px;left:50%;transform:translateX(-50%);display:flex;padding:3px;z-index:5}
+#version button{border:0;background:none;color:#fff;padding:6px 14px;border-radius:8px;cursor:pointer;font:inherit;font-size:14px}
+#version button.on{background:#f08a00;color:#1a1a1a;font-weight:600}
+#mapa{position:absolute;left:14px;bottom:14px;width:280px;max-width:45vw;padding:8px;z-index:5}
+#mapa-min{position:absolute;top:4px;right:4px;width:22px;height:22px;border:0;border-radius:50%;background:rgba(255,255,255,.15);color:#fff;cursor:pointer;z-index:2;line-height:1}
+#mapa-cuerpo{position:relative}
+#mapa.plegado #mapa-cuerpo{display:none}
+#mapa.plegado{width:auto;padding:30px 8px 0 8px}
+#svg{display:block;width:100%;height:auto;max-height:50vh}
+#norte{position:absolute;right:0;bottom:0;width:26px;height:26px;opacity:.9}
+#svg .estancia{fill:rgba(255,255,255,.14);stroke:rgba(255,255,255,.55);stroke-width:.05}
+#svg .estancia.actual{fill:rgba(255,255,255,.3)}
+#svg .punto{fill:rgba(255,255,255,.85);cursor:pointer}
+#svg .punto:hover{fill:#fff}
+#svg .punto.actual{fill:#f08a00;stroke:#fff;stroke-width:.04}
+#svg .cono{fill:rgba(240,138,0,.4);pointer-events:none}
+#botones{position:absolute;right:14px;bottom:14px;display:flex;gap:10px;z-index:5}
+.redondo{width:44px;height:44px;border-radius:50%;border:0;color:#fff;font-size:20px;cursor:pointer}
+.redondo:hover{background:#f08a00}
+#modal{position:fixed;inset:0;z-index:50;background:rgba(0,0,0,.55);display:flex;align-items:center;justify-content:center;padding:16px}
+.caja{max-width:560px;max-height:80vh;overflow:auto;padding:18px 24px;background:#26272e}
+.caja h2{margin:0 0 8px;color:#f08a00;font-size:18px}
+.caja li{margin:4px 0;font-size:14px}
+.caja p{font-size:14px;color:#ccc}
+/* hotspot */
+.hs{width:44px;height:44px;cursor:pointer;margin:-22px 0 0 -22px}
+.hs .anillo{width:44px;height:44px;border:5px solid #f08a00;border-radius:50%;transform:scaleY(.55);display:flex;align-items:center;justify-content:center;box-shadow:0 0 6px rgba(0,0,0,.5);transition:transform .15s}
+.hs .anillo::after{content:"";width:12px;height:12px;border-radius:50%;background:#fff}
+.hs:hover .anillo{transform:scaleY(.6) scale(1.15)}
+.hs .tip{position:absolute;left:50%;bottom:100%;transform:translateX(-50%);white-space:nowrap;background:rgba(38,39,46,.92);padding:4px 10px;border-radius:6px;font-size:13px;opacity:0;pointer-events:none;transition:opacity .15s}
+.hs:hover .tip{opacity:1}
+@media (max-width:600px){#titulo b{font-size:14px}#version{top:70px}}
+#login{position:fixed;inset:0;z-index:90;background:#26272e;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;font-size:1.1rem}
+#login[hidden]{display:none}
+#login input,#login button{font:inherit;padding:10px 14px;border-radius:8px;border:1px solid #666;background:#1b1c21;color:#fff;min-width:260px}
+#login button{background:#f08a00;border-color:#f08a00;color:#1b1c21;font-weight:600;cursor:pointer}
+#login-error{color:#ff8a80;margin:0}

@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow, noarchive, noimageindex">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tour 360°</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="vendor/pannellum.css">
+<link rel="stylesheet" href="tour.css">
+</head>
+<body data-sal="/uq4516+pkO4p6XvLyfyLw==">
+<div id="pano"></div>
+<div id="aviso" hidden></div>
+<form id="login" hidden><label for="login-clave">Contraseña</label><input id="login-clave" type="password" autocomplete="current-password" autofocus required>
+<button>Entrar</button><p id="login-error" role="alert" hidden>Contraseña incorrecta</p></form>
+<div id="titulo" class="chrome" hidden><small>TOUR MULTIPUNTO</small><b id="nombre"></b></div>
+<div id="version" class="chrome" hidden>
+  <button data-v="vacio">Vacío</button><button data-v="amueblado">Amueblado</button>
+</div>
+<div id="mapa" class="chrome" hidden>
+  <button id="mapa-min" title="Plegar plano" aria-label="Plegar plano">–</button>
+  <div id="mapa-cuerpo"><svg id="svg" xmlns="http://www.w3.org/2000/svg"></svg></div>
+</div>
+<div id="botones">
+  <button class="chrome redondo" id="btn-pantalla" title="Pantalla completa" aria-label="Pantalla completa">⛶</button>
+</div>
+<script src="vendor/pannellum.js"></script>
+<script src="tour.js"></script>
+</body>
+</html>
