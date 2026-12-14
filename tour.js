@@ -10,11 +10,13 @@
   // Copia publicada (publicar.py): tour.bin y las panorámicas van cifrados con AES-GCM y se descifran aquí con la contraseña.
   // Cada fichero es iv (12 bytes) + cifrado; la clave sale de la contraseña con PBKDF2-SHA256 y la sal de <body data-sal>.
   var HFOV = innerWidth < innerHeight ? 65 : 95;   // móvil en vertical: con 95º de campo horizontal la imagen se deforma mucho
+  var raiz = document.documentElement, entrar = raiz.requestFullscreen || raiz.webkitRequestFullscreen;
+  if (!entrar) $('btn-pantalla').hidden = true;   // iPhone: Safari no deja poner una página a pantalla completa (sí al abrirla desde la pantalla de inicio)
   var CLAVE = null;
   function descifrar(buf) { return crypto.subtle.decrypt({ name: 'AES-GCM', iv: buf.slice(0, 12) }, CLAVE, buf.slice(12)); }
   function recurso(url) {   // URL que puede abrir el visor: la misma en local, un blob descifrado en la copia publicada
     if (!CLAVE) return Promise.resolve(url);
-    return fetch(url.replace(/\.jpg.*$/, '.bin'))
+    return fetch(url.replace(/\.jpg.*$/, '.bin'), { cache: 'no-cache' })   // siempre se revalida: una copia vieja en caché no se descifra con la clave nueva
       .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.arrayBuffer(); })
       .then(descifrar)
       .then(function (b) { return URL.createObjectURL(new Blob([b], { type: 'image/jpeg' })); });
@@ -44,7 +46,11 @@
         .then(function (k) { CLAVE = k; return fetch('tour.bin', { cache: 'no-store' }); })
         .then(function (r) { return r.arrayBuffer(); })
         .then(descifrar)   // falla aquí si la contraseña no es la buena
-        .then(function (b) { sessionStorage.setItem('clave', pw); f.hidden = true; return arrancar(JSON.parse(new TextDecoder().decode(b))); });
+        .then(function (b) {
+          sessionStorage.setItem('clave', pw); f.hidden = true;
+          Promise.resolve(arrancar(JSON.parse(new TextDecoder().decode(b))))   // un fallo a partir de aquí ya no es de contraseña: se avisa en vez de dejar la pantalla vacía
+            .catch(function (e) { aviso('No se pudo cargar el tour. Recarga la página. (' + (e && e.message || e) + ')'); });
+        });
     }
     f.hidden = false;
     f.onsubmit = function (e) {
@@ -178,9 +184,7 @@
       modal.onclick = function (e) { if (e.target === modal) modal.hidden = true; };
       document.addEventListener('keydown', function (e) { if (e.key === 'Escape') modal.hidden = true; });
     }
-    var raiz = document.documentElement, entrar = raiz.requestFullscreen || raiz.webkitRequestFullscreen;
-    if (!entrar) $('btn-pantalla').hidden = true;   // iPhone: Safari no deja poner una página a pantalla completa (sí al abrirla desde la pantalla de inicio)
-    else $('btn-pantalla').onclick = function () {
+    if (entrar) $('btn-pantalla').onclick = function () {
       if (document.fullscreenElement || document.webkitFullscreenElement) (document.exitFullscreen || document.webkitExitFullscreen).call(document);
       else entrar.call(raiz);
     };
