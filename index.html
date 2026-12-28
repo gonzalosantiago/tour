@@ -28,6 +28,11 @@
 </div>
 <div id="botones">
   <button class="chrome redondo" id="btn-pantalla" title="Pantalla completa" aria-label="Pantalla completa">⛶</button>
+  <button class="chrome redondo" id="btn-lista" title="Lista de estancias" aria-label="Lista de estancias" aria-expanded="false" aria-controls="panel-lista">☰</button>
+</div>
+<div id="panel-lista" class="chrome" role="dialog" aria-label="Lista de estancias" hidden>
+  <div class="lista-cab"><b>Estancias</b><button id="lista-cerrar" aria-label="Cerrar lista">✕</button></div>
+  <div id="lista-items"></div>
 </div>
 <script src="vendor/pannellum.js"></script>
 <script src="tour.js"></script>

@@ -120,7 +120,34 @@
       $('nombre').textContent = pts[c.id].nombre;
       for (var i = 0; i < vbtns.length; i++) vbtns[i].classList.toggle('on', vbtns[i].dataset.v === c.v);
       marcar(c.id);
+      for (var j = 0; j < lbtns.length; j++) {   // lista de puntos: resalta el actual
+        var on = lbtns[j].dataset.id === c.id;
+        lbtns[j].classList.toggle('on', on);
+        if (on) lbtns[j].setAttribute('aria-current', 'true'); else lbtns[j].removeAttribute('aria-current');
+      }
     }
+
+    // Lista de puntos (alternativa táctil al minimapa)
+    var panelL = $('panel-lista'), btnL = $('btn-lista'), lbtns = [];
+    T.puntos.forEach(function (p) {
+      var b = document.createElement('button');
+      b.dataset.id = p.id; b.textContent = p.nombre;
+      b.onclick = function () { ir(p.id, viewer.getPitch(), viewer.getYaw()); cerrarLista(true); };
+      $('lista-items').appendChild(b); lbtns.push(b);
+    });
+    function cerrarLista(foco) {
+      if (panelL.hidden) return;
+      panelL.hidden = true; btnL.setAttribute('aria-expanded', 'false');
+      if (foco) btnL.focus();
+    }
+    btnL.onclick = function () {
+      if (!panelL.hidden) { cerrarLista(true); return; }
+      panelL.hidden = false; btnL.setAttribute('aria-expanded', 'true');
+      var on = $('lista-items').querySelector('.on'); if (on) { on.focus(); on.scrollIntoView({ block: 'nearest' }); }
+    };
+    $('lista-cerrar').onclick = function () { cerrarLista(true); };
+    document.addEventListener('pointerdown', function (e) { if (!panelL.contains(e.target) && !btnL.contains(e.target)) cerrarLista(false); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') cerrarLista(true); });
     if (T.versiones.length > 1) {
       $('version').hidden = false;
       for (var i = 0; i < vbtns.length; i++) (function (b) {
